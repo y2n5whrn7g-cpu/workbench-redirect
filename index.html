@@ -109,6 +109,7 @@ var OFFLINE_TEXT = '网络正在加载中，1分钟后再试';
 var tunnelUrl = '';
 var probeBusy = false;
 var retryTimer = null;
+var srcIdx = 0;   /* 当前正在用的是第几个源 */
 
 function $(id) { return document.getElementById(id); }
 
@@ -141,6 +142,7 @@ function showLink(u) {
 
 /* 1) 读 url.txt（双源容错） */
 function fetchUrl(i) {
+  srcIdx = i;
   if (i >= SOURCES.length) { setOffline(); return; }
   fetch(SOURCES[i] + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.text(); })
@@ -165,7 +167,13 @@ function probeAll(u, attempt) {
     if (i >= PROBE_PATHS.length) {
       if (attempt === 0) {
         setTimeout(function () { probeBusy = false; probeAll(u, 1); }, 2000);
+      } else if (srcIdx + 1 < SOURCES.length) {
+        /* 这个源给的地址探不通（典型：主源 url.txt 停在旧死链），换下一个源再试，
+           不能直接判「打不开」——否则备源明明有新地址学员也进不去。 */
+        probeBusy = false;
+        fetchUrl(srcIdx + 1);
       } else {
+        tunnelUrl = '';   /* 清掉，15s 后重试时重新读源拿最新地址 */
         setOffline();
       }
       return;
