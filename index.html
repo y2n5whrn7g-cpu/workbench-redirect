@@ -102,8 +102,8 @@ var SOURCES = [
 ];
 /* 两个校验图，任何一个能加载就算活着（防单文件缺失误判） */
 var PROBE_PATHS = ['/public/ping.png', '/public/logo-hermes.png'];
-var PROBE_TIMEOUT = 5000;   // 单张图超时(ms)
-var RETRY_MS = 15000;       // 自动重试间隔(ms)
+var PROBE_TIMEOUT = 3000;   // 单张图超时(ms)
+var RETRY_MS = 8000;       // 自动重试间隔(ms)
 var OFFLINE_TEXT = '网络正在加载中，1分钟后再试';
 
 var tunnelUrl = '';
