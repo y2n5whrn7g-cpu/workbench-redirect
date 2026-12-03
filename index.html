@@ -97,8 +97,9 @@
   双源容错：主源 Cloudflare Pages，挂了自己换本托管的 url.txt。
 */
 var SOURCES = [
-  'url.txt?v=',                                     /* 同源：跟页面一起部署，永远最新 → 优先 */
-  'https://workbench-redirect.pages.dev/url.txt?v=' /* 跨域主源：CF Pages 兜底（2026-12 起它的令牌失效、内容会滞后） */
+  'url.txt?v=',                                                   /* 同源：跟页面一起部署，永远最新 → 优先 */
+  'https://workbench-redirect.pages.dev/url.txt?v=',              /* CF Pages 主源 */
+  'https://y2n5whrn7g-cpu.github.io/workbench-redirect/url.txt?v=' /* GitHub Pages 兜底：CF 那边令牌失效/滞后时的救命源 */
 ];
 /* 两个校验图，任何一个能加载就算活着（防单文件缺失误判） */
 var PROBE_PATHS = ['/public/ping.png', '/public/logo-hermes.png'];
